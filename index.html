@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>속초 가족여행 2박3일 🌊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0a3d62;
+    --ocean-mid: #1e6fa8;
+    --ocean-light: #4fc3f7;
+    --ocean-foam: #e0f7ff;
+    --sand-dark: #d4a96a;
+    --text-dark: #1a1a2e;
+    --text-mid: #3a4a5c;
+    --text-light: #6b8299;
+    --card-bg: rgba(255,255,255,0.93);
+    --shadow: 0 8px 32px rgba(10,61,98,0.13);
+    --shadow-hover: 0 16px 48px rgba(10,61,98,0.22);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans KR',sans-serif; background:#e8f4fd; color:var(--text-dark); overflow-x:hidden; }
+
+  /* HERO */
+  .hero {
+    background:linear-gradient(155deg,#0a3d62 0%,#1e6fa8 55%,#1a8fbf 100%);
+    color:#fff; padding:56px 24px 88px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 0 40 20 Q60 40 80 20' stroke='rgba(255,255,255,0.06)' stroke-width='2' fill='none'/%3E%3C/svg%3E") repeat;
+    background-size:80px 40px; animation:waveBg 10s linear infinite;
+  }
+  @keyframes waveBg { to { background-position:160px 0; } }
+  .hero-inner { position:relative; z-index:1; max-width:700px; margin:0 auto; }
+  .hero-emoji { font-size:3rem; display:block; margin-bottom:14px; animation:float 3.5s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 { font-family:'Noto Serif KR',serif; font-size:clamp(1.8rem,5vw,2.7rem); font-weight:700; line-height:1.3; letter-spacing:-0.02em; margin-bottom:10px; }
+  .hero-sub { font-size:.95rem; opacity:.82; font-weight:300; letter-spacing:.05em; }
+  .hero-badges { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:22px; }
+  .badge { background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); border-radius:20px; padding:6px 15px; font-size:.82rem; backdrop-filter:blur(4px); }
+
+  /* WAVE */
+  .wave-div { line-height:0; background:var(--ocean-mid); }
+  .wave-div svg { display:block; width:100%; }
+
+  /* STICKY NAV */
+  .sticky-nav {
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,61,98,0.97); backdrop-filter:blur(14px);
+    padding:9px 16px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
+  }
+  .sticky-nav::-webkit-scrollbar { display:none; }
+  .nav-btn {
+    flex-shrink:0; font-family:'Noto Sans KR',sans-serif;
+    font-size:.77rem; font-weight:500; color:rgba(255,255,255,0.68);
+    padding:6px 14px; border-radius:16px; cursor:pointer;
+    border:1px solid rgba(255,255,255,0.2); background:transparent;
+    transition:all .2s; white-space:nowrap;
+  }
+  .nav-btn:hover { background:rgba(255,255,255,0.14); color:#fff; }
+
+  /* CONTAINER */
+  .container { max-width:920px; margin:0 auto; padding:0 16px 64px; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    font-family:'Noto Serif KR',serif; font-size:1.3rem; font-weight:700;
+    color:var(--ocean-deep); margin:48px 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .sec-title::after { content:''; flex:1; height:2px; background:linear-gradient(to right,var(--ocean-light),transparent); border-radius:2px; }
+
+  /* CROWD BANNER */
+  .crowd-banner {
+    background:linear-gradient(135deg,#0a3d62,#1e6fa8);
+    border-radius:16px; padding:18px 22px; color:#fff; margin-bottom:24px;
+    display:flex; gap:16px; align-items:flex-start; box-shadow:var(--shadow);
+    animation:fadeUp .5s ease both;
+  }
+  .crowd-banner .cb-icon { font-size:2rem; flex-shrink:0; }
+  .crowd-banner h3 { font-size:.95rem; font-weight:700; margin-bottom:8px; }
+  .crowd-table { width:100%; border-collapse:collapse; }
+  .crowd-table td { font-size:.8rem; padding:4px 10px 4px 0; line-height:1.5; vertical-align:top; }
+  .crowd-table td:first-child { font-weight:700; white-space:nowrap; opacity:.9; width:90px; }
+  .crowd-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .dot-red { background:#ff6b6b; } .dot-yellow { background:#ffd93d; } .dot-green { background:#6bcb77; }
+
+  /* DAY BLOCK */
+  .day-block {
+    background:var(--card-bg); border-radius:22px; box-shadow:var(--shadow);
+    margin-bottom:24px; overflow:hidden; transition:box-shadow .3s ease;
+    animation:fadeUp .5s ease both;
+  }
+  .day-block:nth-child(2){ animation-delay:.08s; }
+  .day-block:nth-child(3){ animation-delay:.16s; }
+  .day-block:hover { box-shadow:var(--shadow-hover); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  .day-header { padding:18px 24px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .day-header.d1 { background:linear-gradient(135deg,#0a3d62,#1e6fa8); color:#fff; }
+  .day-header.d2 { background:linear-gradient(135deg,#2d6a4f,#40916c); color:#fff; }
+  .day-header.d3 { background:linear-gradient(135deg,#b5451b,#e8735a); color:#fff; }
+
+  .day-num { font-family:'Noto Serif KR',serif; font-size:2rem; font-weight:700; line-height:1; }
+  .day-info { flex:1; min-width:180px; }
+  .day-info h2 { font-size:1.05rem; font-weight:700; margin-bottom:2px; }
+  .day-info p { font-size:.8rem; opacity:.82; font-weight:300; }
+  .day-stay { font-size:.76rem; background:rgba(255,255,255,0.2); padding:5px 12px; border-radius:12px; font-weight:400; white-space:nowrap; }
+  .crowd-tag { font-size:.72rem; font-weight:600; padding:3px 10px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+  .ct-red    { background:rgba(255,107,107,0.25); color:#ffcccc; border:1px solid rgba(255,107,107,0.4); }
+  .ct-yellow { background:rgba(255,217,61,0.22);  color:#fff0a0; border:1px solid rgba(255,217,61,0.4); }
+  .ct-green  { background:rgba(107,203,119,0.22); color:#b8f5c0; border:1px solid rgba(107,203,119,0.4); }
+
+  /* TIMELINE */
+  .timeline { padding:20px 20px 10px; }
+  .tl-item { display:grid; grid-template-columns:68px 1fr; gap:0 14px; position:relative; padding-bottom:18px; }
+  .tl-item:not(:last-child)::before {
+    content:''; position:absolute; left:32px; top:38px; bottom:0; width:2px;
+    background:linear-gradient(to bottom,var(--ocean-light),transparent);
+  }
+  .tl-time { text-align:right; font-size:.73rem; color:var(--text-light); font-weight:500; padding-top:10px; line-height:1.35; }
+  .tl-row { display:flex; align-items:flex-start; gap:12px; }
+  .tl-dot {
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.95rem; flex-shrink:0; box-shadow:0 2px 8px rgba(0,0,0,0.15); margin-top:2px;
+  }
+  .dot-move  { background:linear-gradient(135deg,#1e6fa8,#4fc3f7); }
+  .dot-sight { background:linear-gradient(135deg,#2d6a4f,#52b788); }
+  .dot-food  { background:linear-gradient(135deg,#c0522a,#f4a261); }
+  .dot-hotel { background:linear-gradient(135deg,#5c4bc7,#a29bfe); }
+  .dot-exp   { background:linear-gradient(135deg,#b5451b,#f9844a); }
+  .dot-water { background:linear-gradient(135deg,#0077b6,#90e0ef); }
+
+  .tl-content { flex:1; }
+  .tl-content h3 { font-size:.95rem; font-weight:700; margin-bottom:4px; line-height:1.4; color:var(--text-dark); }
+  .tl-content p  { font-size:.81rem; color:var(--text-mid); line-height:1.68; margin-bottom:5px; }
+
+  .tip-box {
+    background:linear-gradient(135deg,#fff8e7,#fff3cd);
+    border-left:3px solid var(--sand-dark); border-radius:0 10px 10px 0;
+    padding:9px 13px; font-size:.79rem; color:#7a5a1e; line-height:1.6; margin-top:6px;
+  }
+  .tip-box strong { color:#b8860b; }
+  .info-box {
+    background:linear-gradient(135deg,#e8f4ff,#d0eaff);
+    border-left:3px solid var(--ocean-mid); border-radius:0 10px 10px 0;
+    padding:9px 13px; font-size:.79rem; color:#1a3d5c; line-height:1.6; margin-top:6px;
+  }
+
+  /* LINKS */
+  .tl-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .link-btn {
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:.74rem; font-weight:500; padding:4px 11px; border-radius:20px;
+    text-decoration:none; transition:all .2s ease; border:1.5px solid;
+  }
+  .link-btn.map  { color:#1e6fa8; border-color:#1e6fa8; background:rgba(30,111,168,.07); }
+  .link-btn.blog { color:#2d6a4f; border-color:#2d6a4f; background:rgba(45,106,79,.07); }
+  .link-btn.book { color:#b5451b; border-color:#b5451b; background:rgba(181,69,27,.07); }
+  .link-btn:hover { opacity:.72; transform:translateY(-1px); }
+  .link-btn svg { width:12px; height:12px; }
+
+  /* PLACES GRID */
+  .places-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:15px; }
+  .place-card {
+    background:var(--card-bg); border-radius:16px; box-shadow:var(--shadow);
+    overflow:hidden; transition:all .3s ease; animation:fadeUp .5s ease both;
+  }
+  .place-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+
+  /* 별도 정보 카드 */
+  .place-card.extra { border:2px dashed #b0c8e0; }
+  .extra-label {
+    background:#e8f4ff; color:#1e6fa8;
+    font-size:.7rem; font-weight:700;
+    padding:5px 14px; text-align:center;
+    letter-spacing:.05em;
+  }
+
+  .pc-top { padding:15px 15px 10px; display:flex; gap:11px; align-items:flex-start; }
+  .pc-icon { font-size:1.5rem; width:44px; height:44px; background:var(--ocean-foam); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .pc-info { flex:1; min-width:0; }
+  .pc-info h3 { font-size:.93rem; font-weight:700; margin-bottom:3px; }
+  .pc-type { font-size:.7rem; color:#fff; padding:2px 9px; border-radius:10px; display:inline-block; margin-bottom:4px; font-weight:500; }
+  .pt-sight { background:#2d6a4f; } .pt-food { background:#c0522a; }
+  .pt-hotel { background:#5c4bc7; } .pt-exp { background:#b5451b; }
+  .pt-water { background:#0077b6; } .pt-info { background:#888; }
+  .pc-desc { padding:0 15px 6px; font-size:.79rem; color:var(--text-mid); line-height:1.65; }
+  .pc-links { padding:9px 15px 13px; display:flex; flex-wrap:wrap; gap:6px; border-top:1px solid rgba(0,0,0,.05); }
+
+  /* MEAL TABLE */
+  .meal-table { width:100%; border-collapse:collapse; background:var(--card-bg); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); }
+  .meal-table th { background:var(--ocean-deep); color:#fff; font-size:.81rem; font-weight:600; padding:12px 16px; text-align:left; letter-spacing:.03em; }
+  .meal-table td { padding:10px 15px; font-size:.82rem; border-bottom:1px solid rgba(0,0,0,.06); vertical-align:top; line-height:1.55; }
+  .meal-table tr:last-child td { border-bottom:none; }
+  .meal-table tr:nth-child(even) td { background:rgba(224,247,255,.28); }
+
+  /* TIPS */
+  .tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(195px,1fr)); gap:13px; }
+  .tip-card {
+    background:var(--card-bg); border-radius:14px; padding:17px 15px; box-shadow:var(--shadow);
+    display:flex; gap:11px; align-items:flex-start;
+    font-size:.81rem; color:var(--text-mid); line-height:1.62;
+  }
+  .tip-card .ti { font-size:1.45rem; flex-shrink:0; }
+  .tip-card strong { display:block; color:var(--text-dark); font-size:.84rem; margin-bottom:3px; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:30px 16px; background:var(--ocean-deep); color:rgba(255,255,255,.5); font-size:.77rem; letter-spacing:.05em; }
+  footer span { color:rgba(255,255,255,.85); }
+
+  @media(max-width:480px){
+    .tl-item { grid-template-columns:54px 1fr; }
+    .hero { padding:38px 16px 60px; }
+    .day-stay { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-emoji">🌊</span>
+    <h1>속초 가족여행<br>2박 3일 완벽 계획표</h1>
+    <p class="hero-sub">2026년 6월 13일(토) — 6월 15일(월) · 4인 가족</p>
+    <div class="hero-badges">
+      <span class="badge">🧒 초등 6학년 + 초등 2학년</span>
+      <span class="badge">🏨 D1 롯데리조트 · D2 카시아 속초</span>
+      <span class="badge">😊 하루 2곳 힐링 코스</span>
+    </div>
+  </div>
+</div>
+<div class="wave-div">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 0 Q360 48 720 24 Q1080 0 1440 36 L1440 48 L0 48 Z" fill="#e8f4fd"/>
+  </svg>
+</div>
+
+<!-- STICKY NAV -->
+<div class="sticky-nav">
+  <button class="nav-btn" onclick="document.getElementById('s-strategy').scrollIntoView({behavior:'smooth'})">🗺️ 혼잡도 전략</button>
+  <button class="nav-btn" onclick="document.getElementById('s-schedule').scrollIntoView({behavior:'smooth'})">📅 일정표</button>
+  <button class="nav-btn" onclick="document.getElementById('s-places').scrollIntoView({behavior:'smooth'})">📍 방문지</button>
+  <button class="nav-btn" onclick="document.getElementById('s-meals').scrollIntoView({behavior:'smooth'})">🍽️ 식사</button>
+  <button class="nav-btn" onclick="document.getElementById('s-tips').scrollIntoView({behavior:'smooth'})">💡 꿀팁</button>
+</div>
+
+<div class="container">
+
+  <!-- 혼잡도 전략 -->
+  <div class="sec-title" id="s-strategy">🗺️ 요일별 혼잡도 배분 전략</div>
+  <div class="crowd-banner">
+    <div class="cb-icon">📊</div>
+    <div style="flex:1">
+      <h3>혼잡도를 고려한 스마트 일정 배분</h3>
+      <table class="crowd-table">
+        <tr>
+          <td><span class="crowd-dot dot-red"></span>토 (붐빔)</td>
+          <td>어디든 붐비는 날 → <strong>아바이마을</strong> 이른 점심 후 <strong>과자의성 4시 체험(예약)</strong>. 롯데리조트 체크인 후 리조트 휴식으로 마무리</td>
+        </tr>
+        <tr>
+          <td><span class="crowd-dot dot-yellow"></span>일 (오전↓ 오후↑)</td>
+          <td>체크아웃 후 <strong>롯데리조트 워터파크</strong> 이용 → 오후 붐빌 때 카시아 속초 체크인 & 휴식 → <strong>대포항 저녁</strong></td>
+        </tr>
+        <tr>
+          <td><span class="crowd-dot dot-green"></span>월 (평일↓)</td>
+          <td>가장 붐비는 <strong>설악산 케이블카</strong>를 평일 월요일에 배치 → 주말 대비 대기 시간 대폭 단축!</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 일정표 -->
+  <div class="sec-title" id="s-schedule">📅 날짜별 여행 일정</div>
+
+  <!-- DAY 1 -->
+  <div class="day-block">
+    <div class="day-header d1">
+      <div class="day-num">D1</div>
+      <div class="day-info">
+        <h2>6월 13일 (토) — 아바이마을 + 과자의성 + 롯데리조트 체크인 <span class="crowd-tag ct-red">🔴 토요일</span></h2>
+        <p>8시 전 출발 → 아바이마을 점심 → 롯데리조트 체크인 → 과자의성 4시 체험</p>
+      </div>
+      <div class="day-stay">🏨 롯데리조트 속초</div>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>8시 전</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-move">🚗</div>
+          <div class="tl-content">
+            <h3>서울 출발 → 속초 이동</h3>
+            <p>8시 전 출발 시 속초 10시 30분~11시 도착 예상. 아바이마을 점심까지 여유롭게 가능!</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>11:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-sight">⛵</div>
+          <div class="tl-content">
+            <h3>아바이마을 갯배 체험 + 아바이순대 점심</h3>
+            <p>줄을 직접 당겨서 건너는 전통 갯배 (왕복 1,000원). 아이들이 정말 좋아하는 체험! 마을에서 아바이순대로 든든하게 점심 식사.</p>
+            <div class="info-box">⛵ 갯배 왕복 1,000원 · 연중 운영 · 이후 과자의성까지 차로 약 10~15분 거리</div>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/?cid=622331653461293043" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=아바이마을+갯배+아바이순대+후기" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 후기
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오후<br>1:30</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-hotel">🏨</div>
+          <div class="tl-content">
+            <h3>롯데리조트 속초 체크인 & 자유 시간</h3>
+            <p>짐 맡기고 체크인. 과자의성 전까지 리조트 수영장·스파에서 자유롭게 휴식.</p>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/maps/search/롯데리조트+속초" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn book" href="https://www.lotteresort.com/sokcho" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                공식 홈페이지
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오후<br>4:00 ⏰</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-exp">🍪</div>
+          <div class="tl-content">
+            <h3>과자의성 — 쿠키·케이크 만들기 체험 (예약 확정)</h3>
+            <p>속초 과자 테마파크. 직접 쿠키·케이크를 만들고 포토존에서 사진도! 드레스 코스튬 입기도 가능해 딸 아이들이 특히 좋아해요. 실내라 날씨 무관.</p>
+            <div class="info-box">📌 <strong>오후 4시 예약 확정</strong> · 운영 10:00~18:00 · 입장 무료 · 과자집 만들기 아동 29,000원</div>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/maps/search/과자의성+속초" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=속초+과자의성+체험+후기" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 후기
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">저녁<br>6:30</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-food">🐟</div>
+          <div class="tl-content">
+            <h3>저녁 — 생선구이 정식</h3>
+            <p>롯데리조트 인근 or 속초 중앙시장 생선구이. 깔끔하고 가족 모두 편하게 즐길 수 있는 한 상.</p>
+            <div class="tl-links">
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=속초+생선구이+맛집+추천" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 검색
+              </a>
+              <a class="link-btn map" href="https://maps.google.com/?cid=617061853027157920" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                속초 중앙시장
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-header d2">
+      <div class="day-num">D2</div>
+      <div class="day-info">
+        <h2>6월 14일 (일) — 롯데리조트 워터파크 + 카시아 체크인 + 대포항 <span class="crowd-tag ct-yellow">🟡 일요일</span></h2>
+        <p>체크아웃 후 워터파크 → 카시아 속초 체크인 → 대포항 대게 저녁</p>
+      </div>
+      <div class="day-stay">🏨 카시아 속초</div>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>8:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-hotel">☀️</div>
+          <div class="tl-content">
+            <h3>롯데리조트 조식 & 체크아웃 준비</h3>
+            <p>조식 후 짐 정리. 체크아웃 후 짐은 카운터에 맡기고 워터파크로 출발!</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>9:00~</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-water">🏊</div>
+          <div class="tl-content">
+            <h3>롯데리조트 속초 워터파크</h3>
+            <p>체크아웃 후 워터파크 이용. 아이들과 신나게 물놀이! 일요일 오전~오후 붐빌 수 있으니 일찍 입장 추천. 점심은 워터파크 내부 식당 이용.</p>
+            <div class="tip-box">💡 <strong>점심은 워터파크 내부에서!</strong> 수영복 차림으로 편하게 이용. 짐은 체크아웃 후 프런트에 맡겨두면 OK.</div>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/maps/search/롯데리조트+속초+워터파크" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn book" href="https://www.lotteresort.com/sokcho" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                공식 홈페이지
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오후<br>3:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-hotel">🏨</div>
+          <div class="tl-content">
+            <h3>카시아 속초 체크인 — 수영장 & 스파 휴식</h3>
+            <p>일요일 오후 관광지 혼잡 피해 숙소에서 여유롭게! 오션뷰 수영장, 아이들 물놀이 2차 돌입도 OK.</p>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/?cid=2719120279567473655" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn book" href="https://www.cassia.com/south-korea/cassia-sokcho" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                공식 홈페이지
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">저녁<br>6:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-food">🦀</div>
+          <div class="tl-content">
+            <h3>저녁 — 대포항 대게 / 홍게찜</h3>
+            <p>카시아 속초 바로 인근 대포항. 신선한 대게·홍게 저녁. 게장 볶음밥으로 마무리하면 완벽!</p>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/?cid=7404394239021738629" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=대포항+대게+홍게+맛집+추천" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 검색
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-header d3">
+      <div class="day-num">D3</div>
+      <div class="day-info">
+        <h2>6월 15일 (월) — 설악산 케이블카 & 귀가 <span class="crowd-tag ct-green">🟢 평일 월요일</span></h2>
+        <p>카시아 조식 → 설악산 케이블카 (평일!) → (옵션) 신흥사 → 막국수 점심 → 귀가</p>
+      </div>
+      <div class="day-stay">🚗 귀가</div>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>8:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-hotel">☀️</div>
+          <div class="tl-content">
+            <h3>카시아 속초 조식 & 체크아웃 준비</h3>
+            <p>조식 뷔페로 든든하게! 짐은 프런트에 맡기고 설악산 다녀온 뒤 픽업 가능.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>9:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-sight">🚡</div>
+          <div class="tl-content">
+            <h3>설악산 케이블카 (권금성) ✨ 평일 배치!</h3>
+            <p>월요일 평일이라 주말 대비 대기 훨씬 짧아요! 권금성 정상에서 울산바위·동해 파노라마 뷰. 아이들도 스릴 있게 즐길 수 있어요.</p>
+            <div class="tip-box">💡 <strong>현장 구매만 가능 (사전예약 없음)</strong> · 운영 08:00~17:30 · 기상에 따라 운행 중단 가능 — 전날 공식 홈페이지 확인 필수! ☎ 033-636-4300</div>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/?cid=16941906339219635334" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn book" href="http://www.sorakcablecar.co.kr/" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                공식 홈페이지
+              </a>
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=설악산+케이블카+평일+후기" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 후기
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오전<br>11:00</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-sight">⛩️</div>
+          <div class="tl-content">
+            <h3>(옵션) 신흥사 산책</h3>
+            <p>케이블카 바로 옆. 세계 최대 청동불좌상(통일대불)과 세심교 구경. 유네스코 생물권 보전지역 숲길. 30분 코스로 가볍게.</p>
+            <div class="tl-links">
+              <a class="link-btn map" href="https://maps.google.com/maps/search/신흥사+속초" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                구글지도
+              </a>
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=신흥사+속초+후기" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 후기
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">점심<br>12:30</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-food">🍜</div>
+          <div class="tl-content">
+            <h3>점심 — 메밀막국수 or 감자옹심이</h3>
+            <p>설악산 인근 or 속초 시내. 자극적이지 않아 온 가족이 편하게 즐길 수 있는 강원도 향토음식.</p>
+            <div class="tl-links">
+              <a class="link-btn blog" href="https://search.naver.com/search.naver?query=속초+막국수+감자옹심이+맛집" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                블로그 검색
+              </a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">오후<br>2:00~</div>
+        <div><div class="tl-row">
+          <div class="tl-dot dot-move">🚗</div>
+          <div class="tl-content">
+            <h3>카시아 속초 체크아웃 & 서울 귀가</h3>
+            <p>월요일 귀갓길은 도로가 쾌적해요. 즐거운 추억 가득 싣고 여유롭게 출발!</p>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 방문지 -->
+  <div class="sec-title" id="s-places">📍 방문지 & 맛집 정보</div>
+  <div class="places-grid">
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">⛵</div><div class="pc-info">
+        <h3>아바이마을 갯배</h3><span class="pc-type pt-sight">관광지 · D1</span>
+      </div></div>
+      <p class="pc-desc">줄 당겨 건너는 전통 나룻배 (왕복 1,000원). 아이들 최고 인기! 아바이순대 점심도 함께. 연중 운영.</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/?cid=622331653461293043" target="_blank">구글지도</a>
+        <a class="link-btn blog" href="https://search.naver.com/search.naver?query=아바이마을+갯배+아바이순대" target="_blank">블로그</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">🍪</div><div class="pc-info">
+        <h3>과자의성</h3><span class="pc-type pt-exp">체험 · D1 (4시 예약)</span>
+      </div></div>
+      <p class="pc-desc">속초 과자 테마파크. 쿠키·케이크 체험 + 포토존. 입장 무료, 체험 예약 필수. 10:00~18:00.</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/maps/search/과자의성+속초" target="_blank">구글지도</a>
+        <a class="link-btn blog" href="https://search.naver.com/search.naver?query=속초+과자의성+후기" target="_blank">블로그</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">🏨</div><div class="pc-info">
+        <h3>롯데리조트 속초</h3><span class="pc-type pt-hotel">숙소+워터파크 · D1~2</span>
+      </div></div>
+      <p class="pc-desc">속초 대표 리조트. 워터파크·수영장·스파 완비. 체크아웃 후 워터파크 이용 가능. 넓고 쾌적.</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/maps/search/롯데리조트+속초" target="_blank">구글지도</a>
+        <a class="link-btn book" href="https://www.lotteresort.com/sokcho" target="_blank">공식사이트</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">🏨</div><div class="pc-info">
+        <h3>카시아 속초</h3><span class="pc-type pt-hotel">숙소 · D2~3</span>
+      </div></div>
+      <p class="pc-desc">대포항 인근 오션뷰 리조트. 수영장·스파 완비. 가족여행 후기 최상. 조식 뷔페 강추!</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/?cid=2719120279567473655" target="_blank">구글지도</a>
+        <a class="link-btn book" href="https://www.cassia.com/south-korea/cassia-sokcho" target="_blank">공식사이트</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">🦀</div><div class="pc-info">
+        <h3>대포항</h3><span class="pc-type pt-food">먹거리 · D2</span>
+      </div></div>
+      <p class="pc-desc">카시아 속초 바로 인근. 신선한 대게·홍게를 합리적인 가격에. 게장 볶음밥도 필수!</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/?cid=7404394239021738629" target="_blank">구글지도</a>
+        <a class="link-btn blog" href="https://search.naver.com/search.naver?query=대포항+대게+홍게+맛집" target="_blank">블로그</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">🚡</div><div class="pc-info">
+        <h3>설악산 케이블카</h3><span class="pc-type pt-sight">관광지 · D3</span>
+      </div></div>
+      <p class="pc-desc">권금성 정상 울산바위·동해 파노라마. 08:00~17:30. 현장 구매만 가능. 평일 대기 짧음!</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/?cid=16941906339219635334" target="_blank">구글지도</a>
+        <a class="link-btn book" href="http://www.sorakcablecar.co.kr/" target="_blank">공식사이트</a>
+        <a class="link-btn blog" href="https://search.naver.com/search.naver?query=설악산케이블카+평일+후기" target="_blank">블로그</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="pc-top"><div class="pc-icon">⛩️</div><div class="pc-info">
+        <h3>신흥사</h3><span class="pc-type pt-sight">관광지 · D3 (옵션)</span>
+      </div></div>
+      <p class="pc-desc">케이블카 바로 옆. 세계 최대 청동불좌상(통일대불)·세심교. 유네스코 생물권 보전지역. 입장 무료. 30분 코스.</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/maps/search/신흥사+속초" target="_blank">구글지도</a>
+        <a class="link-btn blog" href="https://search.naver.com/search.naver?query=신흥사+속초" target="_blank">블로그</a>
+      </div>
+    </div>
+
+    <!-- 낙산사 — 별도 참고 카드 -->
+    <div class="place-card extra">
+      <div class="extra-label">📌 별도 참고 — 이번 일정 미포함</div>
+      <div class="pc-top"><div class="pc-icon">🌅</div><div class="pc-info">
+        <h3>낙산사</h3><span class="pc-type pt-info">참고 관광지</span>
+      </div></div>
+      <p class="pc-desc">한국 3대 관음성지·관동팔경. 속초에서 차로 20~25분 (양양군). 바다 뷰+사찰 조합이 신흥사보다 훨씬 풍부. 홍련암·해수관음상·의상대 볼거리 많음. 성인 4,000원 / 초등 1,000원. 다음 여행 때 추천!</p>
+      <div class="pc-links">
+        <a class="link-btn map" href="https://maps.google.com/maps/search/낙산사+양양" target="_blank">구글지도</a>
+        <a class="link-btn blog" href="https://search.naver.com/search.naver?query=낙산사+여행+후기+아이와" target="_blank">블로그</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 식사 -->
+  <div class="sec-title" id="s-meals">🍽️ 식사 계획 요약</div>
+  <table class="meal-table">
+    <thead>
+      <tr><th>날짜</th><th>끼니</th><th>추천 메뉴 & 장소</th><th>링크</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2"><strong>6/13<br>(토)</strong></td>
+        <td>점심</td>
+        <td>🥢 아바이순대<br><small>아바이마을</small></td>
+        <td><a class="link-btn blog" href="https://search.naver.com/search.naver?query=아바이마을+아바이순대+맛집" target="_blank">블로그</a></td>
+      </tr>
+      <tr>
+        <td>저녁</td>
+        <td>🐟 생선구이 정식<br><small>롯데리조트 인근 or 속초 중앙시장</small></td>
+        <td><a class="link-btn blog" href="https://search.naver.com/search.naver?query=속초+생선구이+맛집" target="_blank">블로그</a></td>
+      </tr>
+      <tr>
+        <td><strong>6/14<br>(일)</strong></td>
+        <td>점심</td>
+        <td>🏊 워터파크 내부 식당<br><small>롯데리조트 워터파크</small></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>저녁</td>
+        <td>🦀 대게·홍게찜 + 게장볶음밥<br><small>대포항</small></td>
+        <td><a class="link-btn blog" href="https://search.naver.com/search.naver?query=대포항+대게+맛집" target="_blank">블로그</a></td>
+      </tr>
+      <tr>
+        <td><strong>6/15<br>(월)</strong></td>
+        <td>점심</td>
+        <td>🍜 메밀막국수 or 감자옹심이<br><small>설악산 인근 / 속초 시내</small></td>
+        <td><a class="link-btn blog" href="https://search.naver.com/search.naver?query=속초+막국수+감자옹심이" target="_blank">블로그</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 꿀팁 -->
+  <div class="sec-title" id="s-tips">💡 여행 꿀팁</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <span class="ti">🚗</span>
+      <div><strong>8시 전 출발!</strong>속초 11시 도착 → 아바이마을 점심 → 4시 과자의성까지 여유롭게 가능. 출발 늦어지면 일정 빡빡해질 수 있어요.</div>
+    </div>
+    <div class="tip-card">
+      <span class="ti">🍪</span>
+      <div><strong>과자의성 4시 예약 확정</strong>입장은 무료. 체험 시작 10분 전까지 도착 권장. 주차는 인근 공영주차장 이용.</div>
+    </div>
+    <div class="tip-card">
+      <span class="ti">🏊</span>
+      <div><strong>워터파크 준비물</strong>수영복·래시가드·아쿠아슈즈 챙기기. 체크아웃 후 짐은 프런트 맡기기. 워터파크 내 락커 이용.</div>
+    </div>
+    <div class="tip-card">
+      <span class="ti">🚡</span>
+      <div><strong>케이블카는 월요일 평일!</strong>현장 구매만 가능. 오전 일찍 도착하면 대기 거의 없어요. 전날 운행 여부 ☎ 033-636-4300 확인.</div>
+    </div>
+    <div class="tip-card">
+      <span class="ti">🏨</span>
+      <div><strong>카시아 조식 강추</strong>조식 뷔페 후기 매우 좋음. 월요일 아침 든든히 먹고 설악산 출발!</div>
+    </div>
+    <div class="tip-card">
+      <span class="ti">🌅</span>
+      <div><strong>낙산사는 다음 기회에!</strong>속초에서 20~25분 거리 양양. 한국 3대 관음성지로 바다뷰+사찰 조합이 훌륭해요. 다음 여행 때 꼭!</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  🌊 속초 가족여행 2026 &nbsp;|&nbsp; <span>6월 13일 ~ 15일</span> &nbsp;|&nbsp; 즐거운 여행 되세요 🐟
+</footer>
+
+</body>
+</html>
